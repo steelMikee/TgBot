@@ -1,0 +1,41 @@
+plugins {
+    id 'java'
+}
+
+group = 'ru.skillbox'
+version = '1.0-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    telegramBotsVersion = '8.0.0'
+    postgresVersion = '42.7.15'
+    mockitoVersion = '5.11.0'
+}
+
+dependencies {
+    implementation "org.postgresql:postgresql:$postgresVersion"
+
+    implementation "org.telegram:telegrambots-longpolling:$telegramBotsVersion"
+    implementation "org.telegram:telegrambots-client:$telegramBotsVersion"
+
+    implementation 'org.slf4j:slf4j-simple:2.0.16'
+
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation "org.mockito:mockito-core:$mockitoVersion"
+    testImplementation "org.mockito:mockito-junit-jupiter:$mockitoVersion"
+}
+
+test {
+    useJUnitPlatform()
+}
+
